@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ҳамёни ман</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #17212b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background-color: #232e3c;
+            border-radius: 15px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 22px; margin-bottom: 5px; }
+        p { color: #8b9eb0; font-size: 14px; }
+        .balance {
+            font-size: 42px;
+            font-weight: bold;
+            color: #4dcd5e;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(77, 205, 94, 0.3);
+        }
+        .button {
+            background-color: #2481cc;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .button:hover { background-color: #1e6b9e; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>👛 Ҳамёни шумо</h1>
+        <p>Баланси ҳозираи шумо:</p>
+        <div class="balance" id="wallet-balance">0 сомонӣ</div>
+        
+        <button class="button" onclick="topUp()">💳 Пур кардани Ҳамён</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        let currentBalance = 0; 
+        document.getElementById('wallet-balance').innerText = currentBalance + " сомонӣ";
+        function topUp() {
+            tg.sendData(JSON.stringify({action: "top_up"}));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
